@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'core/theme.dart';
+import 'screens/bag_screen.dart';
+import 'screens/catalog_screen.dart';
+import 'screens/checkout_screen.dart';
+import 'screens/details_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/success_screen.dart';
+import 'state/cart.dart';
+
+void main() {
+  runApp(const AppleHubApp());
+}
+
+class AppleHubApp extends StatelessWidget {
+  const AppleHubApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => Cart(),
+      child: MaterialApp(
+        title: 'Apple Hub',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        routes: {
+          '/': (context) => const HomeScreen(),
+          '/catalog': (context) => const CatalogScreen(),
+          '/bag': (context) => const BagScreen(),
+          '/checkout': (context) => const CheckoutScreen(),
+          '/profile': (context) => const ProfileScreen(),
+          '/success': (context) {
+          final args = (ModalRoute.of(context)?.settings.arguments as Map?) ??
+              const {};
+          return SuccessScreen(
+            total: (args['total'] as int?) ?? 0,
+            delivery: (args['delivery'] as String?) ??
+                'Express \u2014 within 3 hours',
+          );
+        },
+        },
+        onGenerateRoute: (settings) {
+          if (settings.name?.startsWith('/details/') ?? false) {
+            final id = settings.name!.split('/').last;
+            return MaterialPageRoute(
+                builder: (_) => DetailsScreen(productId: id));
+          }
+          return null;
+        },
+      ),
+    );
+  }
+}
