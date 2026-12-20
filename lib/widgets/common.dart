@@ -42,7 +42,7 @@ class HeaderIconButton extends StatelessWidget {
   }
 }
 
-/// Blue initials avatar for the owner (Twesigye Valentine).
+/// Blue initials avatar for the owner (Valentine Twesigye).
 class OwnerAvatar extends StatelessWidget {
   final double radius;
   const OwnerAvatar({super.key, this.radius = 18});

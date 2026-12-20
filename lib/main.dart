@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'core/constants.dart';
 import 'core/theme.dart';
 import 'screens/bag_screen.dart';
 import 'screens/catalog_screen.dart';
@@ -25,6 +26,30 @@ class AppleHubApp extends StatelessWidget {
         title: 'Apple Hub',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
+        builder: (context, child) {
+          final width = MediaQuery.sizeOf(context).width;
+          if (width <= 900 || child == null) return child ?? const SizedBox.shrink();
+          return ColoredBox(
+            color: AppColors.bg,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1200),
+                child: DecoratedBox(
+                  decoration: const BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color(0x14000000),
+                        blurRadius: 32,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  ),
+                  child: ClipRect(child: child),
+                ),
+              ),
+            ),
+          );
+        },
         routes: {
           '/': (context) => const HomeScreen(),
           '/catalog': (context) => const CatalogScreen(),

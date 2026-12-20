@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppInfo {
   static const String appName = 'Apple Hub';
   static const String brandName = 'AppleHub';
-  static const String ownerName = 'Twesigye Valentine';
+  static const String ownerName = 'Valentine Twesigye';
   static const String ownerPhone = '+256794737318';
   static const String ownerInitials = 'TV';
   static const String storeTag = 'AUTHORIZED RESELLER';
