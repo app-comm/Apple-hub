@@ -17,9 +17,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
+      - name: Set up Flutter
+        run: |
+          set -euo pipefail
+          release_json="$RUNNER_TEMP/flutter-releases.json"
+          curl -fsSL https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o "$release_json"
+          read -r archive sha256 < <(python3 - "$release_json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as file:
+              releases = json.load(file)
+          stable_hash = releases["current_release"]["stable"]
+          release = next(item for item in releases["releases"] if item["hash"] == stable_hash)
+          print(release["archive"], release["sha256"])
+          PY
+          )
+          sdk_archive="$RUNNER_TEMP/flutter.tar.xz"
+          curl -fsSL "https://storage.googleapis.com/flutter_infra_release/releases/$archive" -o "$sdk_archive"
+          echo "$sha256  $sdk_archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/flutter-sdk"
+          tar -xf "$sdk_archive" -C "$RUNNER_TEMP/flutter-sdk" --strip-components=1
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
       - run: flutter pub get
       - run: flutter test
       - run: flutter build web --release --base-href /Apple-hub/
