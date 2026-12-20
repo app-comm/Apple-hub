@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../core/constants.dart';
 import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
+
+  Future<void> _openUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +23,7 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          // Owner card
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -33,11 +42,11 @@ class ProfileScreen extends StatelessWidget {
                       Text(AppInfo.ownerName,
                           style: const TextStyle(
                               fontSize: 18, fontWeight: FontWeight.w800)),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text(AppInfo.ownerPhone,
                           style: TextStyle(
                               color: AppColors.grey, fontSize: 13)),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text('Kampala, Uganda',
                           style: TextStyle(
                               color: AppColors.grey, fontSize: 13)),
@@ -47,7 +56,43 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
+
+          // Skills / Tech stack section (from your screenshot)
+          Text(
+            'Skills & Stack',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+              color: AppColors.textDark,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _SkillChip(
+                label: 'Flutter',
+                icon: Icons.flutter_dash, // closest built-in
+                onTap: () => _openUrl('https://flutter.dev'),
+              ),
+              _SkillChip(
+                label: 'Dart',
+                icon: Icons.code,
+                onTap: () => _openUrl('https://dart.dev'),
+              ),
+              const _SkillChip(label: 'UI/UX', icon: Icons.design_services),
+              const _SkillChip(label: 'Local Storage', icon: Icons.storage),
+              const _SkillChip(label: 'REST APIs', icon: Icons.api),
+              const _SkillChip(label: 'Flutter Web', icon: Icons.web),
+              const _SkillChip(label: 'Debugging', icon: Icons.bug_report),
+              const _SkillChip(label: 'Clean Code', icon: Icons.cleaning_services),
+            ],
+          ),
+          const SizedBox(height: 24),
+
+          // Existing menu tiles
           _tile(context, Icons.location_on_outlined, 'Shipping Address',
               AppInfo.addressLine),
           _tile(context, Icons.receipt_long_outlined, 'My Orders',
@@ -59,39 +104,5 @@ class ProfileScreen extends StatelessWidget {
           _tile(context, Icons.help_outline, 'Help & Support',
               'WhatsApp ${AppInfo.ownerPhone}'),
           _tile(context, Icons.info_outline, 'About Apple Hub',
-              'Authorized Apple Reseller — Kampala'),
-        ],
-      ),
-    );
-  }
-
-  Widget _tile(BuildContext context, IconData icon, String title, String subtitle) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Material(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          leading: CircleAvatar(
-            backgroundColor: AppColors.blueSoft,
-            child: Icon(icon, color: AppColors.blue, size: 20),
-          ),
-          title: Text(title,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-          subtitle: Text(subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppColors.grey, fontSize: 12)),
-          trailing: Icon(Icons.chevron_right, color: AppColors.grey),
-          onTap: () {},
-        ),
-      ),
-    );
-  }
-}
+              'Authorized Ap
+... 
