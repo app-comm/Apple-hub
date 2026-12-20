@@ -11,7 +11,7 @@ class ProfileScreen extends StatelessWidget {
     watchTheme(context);
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppleHubHeader(title: 'Profile', showBack: true, showCart: false),
+      appBar: AppleHubHeader(title: 'Profile', showBack: false, showCart: false),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [

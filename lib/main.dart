@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/constants.dart';
 import 'core/theme.dart';
-import 'screens/bag_screen.dart';
-import 'screens/catalog_screen.dart';
 import 'screens/checkout_screen.dart';
 import 'screens/details_screen.dart';
-import 'screens/home_screen.dart';
-import 'screens/profile_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/success_screen.dart';
+import 'screens/store_shell.dart';
 import 'state/cart.dart';
 import 'state/theme_controller.dart';
 
@@ -46,6 +44,7 @@ class _AppleHubMaterialApp extends StatelessWidget {
       themeMode: themeController.isDark ? ThemeMode.dark : ThemeMode.light,
       themeAnimationDuration: const Duration(milliseconds: 250),
       themeAnimationCurve: Curves.easeInOut,
+      initialRoute: '/login',
       builder: (context, child) {
         final width = MediaQuery.sizeOf(context).width;
         if (width <= 900 || child == null) {
@@ -73,11 +72,12 @@ class _AppleHubMaterialApp extends StatelessWidget {
         );
       },
       routes: {
-        '/': (context) => const HomeScreen(),
-        '/catalog': (context) => const CatalogScreen(),
-        '/bag': (context) => const BagScreen(),
+        '/': (context) => const StoreShell(),
+        '/login': (context) => const LoginScreen(),
+        '/catalog': (context) => const StoreShell(initialIndex: 1),
+        '/bag': (context) => const StoreShell(initialIndex: 2),
         '/checkout': (context) => const CheckoutScreen(),
-        '/profile': (context) => const ProfileScreen(),
+        '/profile': (context) => const StoreShell(initialIndex: 3),
         '/success': (context) {
           final args = (ModalRoute.of(context)?.settings.arguments as Map?) ??
               const {};

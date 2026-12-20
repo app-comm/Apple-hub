@@ -154,7 +154,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   ),
                   child: Text(
                     product.finishes[_finishIndex].name.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.6,
@@ -251,7 +251,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text('TOTAL PRICE (INCL. VAT)',
                     style: TextStyle(
                         fontSize: 11,

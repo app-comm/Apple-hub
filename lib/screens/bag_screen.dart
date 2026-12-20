@@ -14,7 +14,7 @@ class BagScreen extends StatelessWidget {
     final cart = context.watch<Cart>();
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppleHubHeader(title: 'My Bag', showBack: true),
+      appBar: AppleHubHeader(title: 'My Bag', showBack: false),
       body: cart.items.isEmpty
           ? _empty(context)
           : ListView(
@@ -51,8 +51,9 @@ class BagScreen extends StatelessWidget {
               style: TextStyle(color: AppColors.grey, fontSize: 13)),
           const SizedBox(height: 16),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Back to Store'),
+            onPressed: () => Navigator.of(context)
+                .pushNamedAndRemoveUntil('/', (route) => false),
+            child: const Text('Continue Shopping'),
           ),
         ],
       ),

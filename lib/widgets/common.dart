@@ -52,9 +52,14 @@ class ThemeToggleButton extends StatelessWidget {
     return IconButton(
       tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
       onPressed: context.read<ThemeController>().toggle,
+      style: IconButton.styleFrom(
+        foregroundColor: AppColors.textDark,
+        backgroundColor: AppColors.surface,
+        side: BorderSide(color: AppColors.cardBorder),
+        minimumSize: const Size(44, 44),
+      ),
       icon: Icon(
         isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-        color: AppColors.textDark,
       ),
     );
   }

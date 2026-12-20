@@ -324,7 +324,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             selected: _delivery == DeliveryMethod.acaciaMall,
             child: Row(
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   backgroundColor: AppColors.surfaceMuted,
                   child: Icon(Icons.storefront_outlined,
                       color: AppColors.grey, size: 20),

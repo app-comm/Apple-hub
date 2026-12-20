@@ -35,7 +35,6 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const _BottomNav(),
     );
   }
 }
@@ -369,50 +368,6 @@ class _FeaturedSection extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _BottomNav extends StatelessWidget {
-  const _BottomNav();
-
-  @override
-  Widget build(BuildContext context) {
-    watchTheme(context);
-    return BottomNavigationBar(
-      type: BottomNavigationBarType.fixed,
-      selectedItemColor: AppColors.blue,
-      unselectedItemColor: AppColors.grey,
-      selectedFontSize: 11,
-      unselectedFontSize: 11,
-      backgroundColor: AppColors.surface,
-      showUnselectedLabels: true,
-      currentIndex: 0,
-      items: const [
-        BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined), label: 'Home'),
-        BottomNavigationBarItem(
-            icon: Icon(Icons.explore_outlined), label: 'Explore'),
-        BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_bag_outlined), label: 'Bag'),
-        BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline), label: 'Profile'),
-      ],
-      onTap: (i) {
-        switch (i) {
-          case 0:
-            break;
-          case 1:
-            Navigator.of(context).pushNamed('/catalog');
-            break;
-          case 2:
-            Navigator.of(context).pushNamed('/bag');
-            break;
-          case 3:
-            Navigator.of(context).pushNamed('/profile');
-            break;
-        }
-      },
     );
   }
 }

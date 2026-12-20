@@ -47,7 +47,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final products = _visible;
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppleHubHeader(title: 'Explore', showBack: true),
+      appBar: AppleHubHeader(title: 'Explore', showBack: false),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
