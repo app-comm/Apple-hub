@@ -73,19 +73,24 @@ class ProfileScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: AppColors.blueSoft,
-          child: Icon(icon, color: AppColors.blue, size: 20),
+      child: Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: CircleAvatar(
+            backgroundColor: AppColors.blueSoft,
+            child: Icon(icon, color: AppColors.blue, size: 20),
+          ),
+          title: Text(title,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+          subtitle: Text(subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: AppColors.grey, fontSize: 12)),
+          trailing: Icon(Icons.chevron_right, color: AppColors.grey),
+          onTap: () {},
         ),
-        title: Text(title,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-        subtitle: Text(subtitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: AppColors.grey, fontSize: 12)),
-        trailing: Icon(Icons.chevron_right, color: AppColors.grey),
-        onTap: () {},
       ),
     );
   }
