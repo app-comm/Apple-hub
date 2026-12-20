@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
+import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -7,6 +8,7 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppleHubHeader(title: 'Profile', showBack: true, showCart: false),
@@ -16,7 +18,7 @@ class ProfileScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppColors.cardBorder),
             ),
@@ -27,9 +29,9 @@ class ProfileScreen extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(AppInfo.ownerName,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 18, fontWeight: FontWeight.w800)),
                       SizedBox(height: 4),
                       Text(AppInfo.ownerPhone,
@@ -67,7 +69,7 @@ class ProfileScreen extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -81,8 +83,8 @@ class ProfileScreen extends StatelessWidget {
         subtitle: Text(subtitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: AppColors.grey, fontSize: 12)),
-        trailing: const Icon(Icons.chevron_right, color: AppColors.grey),
+            style: TextStyle(color: AppColors.grey, fontSize: 12)),
+        trailing: Icon(Icons.chevron_right, color: AppColors.grey),
         onTap: () {},
       ),
     );

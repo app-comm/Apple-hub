@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../data/catalog.dart';
 import '../models/product.dart';
+import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 import '../widgets/product_card.dart';
 
@@ -42,6 +43,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     final products = _visible;
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -71,7 +73,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: active ? AppColors.blue : Colors.white,
+                      color: active ? AppColors.blue : AppColors.surface,
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(
                           color: active ? AppColors.blue : AppColors.cardBorder),

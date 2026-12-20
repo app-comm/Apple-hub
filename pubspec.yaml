@@ -20,5 +20,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/products/
-    - assets/design/
+    - assets/images/products/iphone16pro.png
+    - assets/images/products/iphone16promax.png
+    - assets/images/products/iphone15promax.png
+    - assets/images/products/macbookair.png
+    - assets/images/products/ipadpro.png
+    - assets/images/products/watchultra.png
+    - assets/images/products/airpods4.png
+    - assets/images/products/airpodspro.png

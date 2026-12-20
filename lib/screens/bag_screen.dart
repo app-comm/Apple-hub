@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/constants.dart';
 import '../state/cart.dart';
+import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 
 class BagScreen extends StatelessWidget {
@@ -9,6 +10,7 @@ class BagScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     final cart = context.watch<Cart>();
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -40,12 +42,12 @@ class BagScreen extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.shopping_bag_outlined, size: 64, color: AppColors.grey),
+          Icon(Icons.shopping_bag_outlined, size: 64, color: AppColors.grey),
           const SizedBox(height: 12),
           const Text('Your bag is empty',
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
           const SizedBox(height: 6),
-          const Text('Explore the latest Apple gear.',
+          Text('Explore the latest Apple gear.',
               style: TextStyle(color: AppColors.grey, fontSize: 13)),
           const SizedBox(height: 16),
           ElevatedButton(
@@ -62,7 +64,7 @@ class BagScreen extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -83,7 +85,7 @@ class BagScreen extends StatelessWidget {
                         fontWeight: FontWeight.w700, fontSize: 14)),
                 const SizedBox(height: 2),
                 Text('${item.finish} • ${item.storage}',
-                    style: const TextStyle(color: AppColors.grey, fontSize: 12)),
+                    style: TextStyle(color: AppColors.grey, fontSize: 12)),
                 const SizedBox(height: 8),
                 QtyStepper(
                   value: item.quantity,
@@ -100,7 +102,7 @@ class BagScreen extends StatelessWidget {
                       fontWeight: FontWeight.w800, fontSize: 13)),
               TextButton(
                 onPressed: () => cart.remove(item.id),
-                child: const Text('Remove',
+                child: Text('Remove',
                     style: TextStyle(fontSize: 12, color: AppColors.grey)),
               ),
             ],
@@ -114,7 +116,7 @@ class BagScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -124,7 +126,7 @@ class BagScreen extends StatelessWidget {
           _row('Standard Courier Delivery (Kampala)', 'FREE',
               valueColor: AppColors.green),
           _row('VAT & Customs Cleared (Uganda)', 'Included'),
-          const Divider(color: AppColors.cardBorder),
+          Divider(color: AppColors.cardBorder),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -148,7 +150,7 @@ class BagScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: AppColors.grey, fontSize: 13)),
+          Text(label,           style: TextStyle(color: AppColors.grey, fontSize: 13)),
           Text(value,
               style: TextStyle(
                   color: valueColor ?? AppColors.textDark,

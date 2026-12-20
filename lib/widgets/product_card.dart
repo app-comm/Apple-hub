@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../models/product.dart';
+import '../state/theme_controller.dart';
 
 /// Grid product card: image on lavender tile, name, tagline, price.
 class ProductCard extends StatelessWidget {
@@ -11,11 +12,12 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.cardBorder),
         ),
@@ -45,7 +47,7 @@ class ProductCard extends StatelessWidget {
                   Text(product.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: AppColors.textDark)),
@@ -53,20 +55,20 @@ class ProductCard extends StatelessWidget {
                   Text(product.tagline,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 11, color: AppColors.grey, height: 1.3)),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       Text(formatUGX(product.basePrice),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 13,
                               color: AppColors.blue)),
                       if (product.oldPrice != null) ...[
                         const SizedBox(width: 6),
                         Text(formatUGX(product.oldPrice!),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 decoration: TextDecoration.lineThrough,
                                 decorationColor: AppColors.grey,
                                 fontSize: 11,

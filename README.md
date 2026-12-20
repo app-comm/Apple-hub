@@ -26,13 +26,15 @@ flutter build apk --release        # Android
 flutter build appbundle --release  # Play Store
 ```
 
+Use the sun/moon button in the header to switch between light and dark themes. The Flutter asset bundle includes only the eight product images shown in the catalog; unused image files are left out of the web download.
+
 ## Structure
 ```
 lib/
 ├── core/       constants (brand colors, owner info, price formatting) & theme
 ├── models/     Product, Finish, StorageOption, Highlight
 ├── data/       product catalog
-├── state/      Cart (ChangeNotifier via provider)
+├── state/      Cart and theme (ChangeNotifier via provider)
 ├── widgets/    shared UI (header, product card, qty stepper, badges)
 └── screens/    Home, Details, Checkout, Success, Bag, Catalog, Profile
 ```

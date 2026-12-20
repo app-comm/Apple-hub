@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
+import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 
 class SuccessScreen extends StatelessWidget {
@@ -14,6 +15,7 @@ class SuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     final orderNo =
         'AH-${DateTime.now().millisecondsSinceEpoch.toString().substring(5, 12)}';
     return Scaffold(
@@ -39,7 +41,7 @@ class SuccessScreen extends StatelessWidget {
               Text(
                 'Thank you ${AppInfo.ownerName}. Your AppleHub order is confirmed and our Kampala hub is preparing it now.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppColors.grey, fontSize: 13, height: 1.5),
               ),
               const SizedBox(height: 18),
@@ -47,7 +49,7 @@ class SuccessScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: AppColors.cardBorder),
                 ),
@@ -83,7 +85,7 @@ class SuccessScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label,
-              style: const TextStyle(color: AppColors.grey, fontSize: 13)),
+              style: TextStyle(color: AppColors.grey, fontSize: 13)),
           Text(value,
               style: const TextStyle(
                   fontWeight: FontWeight.w700, fontSize: 13)),

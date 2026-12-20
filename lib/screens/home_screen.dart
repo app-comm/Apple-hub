@@ -3,12 +3,14 @@ import '../core/constants.dart';
 import '../data/catalog.dart';
 import '../widgets/common.dart';
 import '../widgets/product_card.dart';
+import '../state/theme_controller.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Scaffold(
       backgroundColor: AppColors.bg,
       body: SafeArea(
@@ -19,7 +21,7 @@ class HomeScreen extends StatelessWidget {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                children: const [
+                children: [
                   _SearchBar(),
                   SizedBox(height: 16),
                   _HeroBanner(),
@@ -43,28 +45,37 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
       child: Row(
         children: [
           const AppleLogo(size: 26),
           const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: const [
-              Text('AppleHub',
-                  style: TextStyle(
-                      fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.textDark)),
-              Text(AppInfo.storeTag,
-                  style: TextStyle(
-                      fontSize: 8, letterSpacing: 1.4, color: AppColors.grey)),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('AppleHub',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textDark)),
+                Text(AppInfo.storeTag,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontSize: 8,
+                        letterSpacing: 1.4,
+                        color: AppColors.grey)),
+              ],
+            ),
           ),
-          const Spacer(),
           HeaderIconButton(Icons.search),
-          HeaderIconButton(Icons.notifications_none, showDot: true),
-          const SizedBox(width: 4),
+          const ThemeToggleButton(),
           const OwnerAvatar(radius: 19),
         ],
       ),
@@ -77,16 +88,17 @@ class _SearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Container(
       height: 50,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(30),
         border: Border.all(color: AppColors.cardBorder),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Row(
-        children: const [
+        children: [
           Icon(Icons.search, color: AppColors.grey),
           SizedBox(width: 10),
           Expanded(
@@ -133,7 +145,7 @@ class _HeroBanner extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30)),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       Icon(Icons.verified_user, size: 12, color: Colors.white),
                       SizedBox(width: 4),
                       Text('TITANIUM GRADE 5',
@@ -248,6 +260,7 @@ class _CategoryChipsState extends State<_CategoryChips> {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -265,7 +278,7 @@ class _CategoryChipsState extends State<_CategoryChips> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
-                    color: active ? AppColors.blue : Colors.white,
+                    color: active ? AppColors.blue : AppColors.surface,
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(
                         color: active ? AppColors.blue : AppColors.cardBorder),
@@ -320,12 +333,13 @@ class _FeaturedSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: const [
+          children: [
             Text('Featured for You',
                 style: TextStyle(
                     fontSize: 18,
@@ -364,13 +378,14 @@ class _BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
       selectedItemColor: AppColors.blue,
       unselectedItemColor: AppColors.grey,
       selectedFontSize: 11,
       unselectedFontSize: 11,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       showUnselectedLabels: true,
       currentIndex: 0,
       items: const [

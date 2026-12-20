@@ -4,6 +4,7 @@ import '../core/constants.dart';
 import '../data/catalog.dart';
 import '../models/product.dart';
 import '../state/cart.dart';
+import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 
 /// Product details screen matching the "Details.png" design.
@@ -53,6 +54,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppleHubHeader(title: 'Product Details', showBack: true),
@@ -94,7 +96,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
             'Store > ${product.category} > ${product.name}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: AppColors.grey, fontSize: 12),
+            style: TextStyle(color: AppColors.grey, fontSize: 12),
           ),
         ),
         _circleAction(Icons.favorite_border, () {}),
@@ -106,7 +108,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
   Widget _circleAction(IconData icon, VoidCallback onTap) {
     return Material(
-      color: AppColors.softGrey,
+      color: AppColors.surfaceMuted,
       shape: const CircleBorder(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -125,7 +127,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
         Container(
           height: 280,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: AppColors.cardBorder),
           ),
@@ -174,7 +176,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
               width: active ? 22 : 8,
               height: 8,
               decoration: BoxDecoration(
-                color: active ? AppColors.blue : AppColors.softGrey,
+                color: active ? AppColors.blue : AppColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(8),
               ),
             );
@@ -208,7 +210,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(product.name,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textDark)),
         const SizedBox(height: 6),
         Row(
@@ -218,14 +220,14 @@ class _DetailsScreenState extends State<DetailsScreen> {
             Text('${product.rating}',
                 style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
             const SizedBox(width: 6),
-            const Text('•',
+            Text('•',
                 style: TextStyle(color: AppColors.grey, fontSize: 12)),
             const SizedBox(width: 6),
             Text('${product.reviews} verified reviews',
-                style: const TextStyle(
+                style: TextStyle(
                     color: AppColors.grey, fontSize: 13, decoration: TextDecoration.underline)),
             const SizedBox(width: 6),
-            const Text('•',
+            Text('•',
                 style: TextStyle(color: AppColors.grey, fontSize: 12)),
             const SizedBox(width: 6),
             const Text('98% recommended',
@@ -240,7 +242,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -273,13 +275,13 @@ class _DetailsScreenState extends State<DetailsScreen> {
           ),
           const SizedBox(height: 8),
           Text(formatUGX(unitPrice),
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textDark)),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF4F5F9),
+              color: AppColors.surfaceMuted,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -295,7 +297,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   child: Text.rich(
                     TextSpan(
                       text: 'Flexible Monthly Financing\n',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
                           color: AppColors.textDark),
@@ -303,7 +305,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         TextSpan(
                             text:
                                 'Or UGX ${(unitPrice / 12).round() ~/ 1000},000/mo for 12 mos with Stanbic or ABSA',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey)),
@@ -330,7 +332,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 style: TextStyle(
                     fontSize: 14, fontWeight: FontWeight.w700)),
             Text(product.finishes[_finishIndex].name,
-                style: const TextStyle(color: AppColors.grey, fontSize: 14)),
+                style: TextStyle(color: AppColors.grey, fontSize: 14)),
           ],
         ),
         const SizedBox(height: 12),
@@ -348,7 +350,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 child: Container(
                   width: 72,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                         color: selected ? AppColors.blue : AppColors.cardBorder,
@@ -381,7 +383,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: const [
+          children: [
             Text('Storage Capacity',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
             Text('Compare sizes',
@@ -398,7 +400,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.surface,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                           color: i == _storageIndex
@@ -424,7 +426,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         const SizedBox(height: 4),
                         Text(
                             'UGX ${(product.storages[i].price / 1000000).toStringAsFixed(2)}M',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: AppColors.grey, fontSize: 11)),
                       ],
                     ),
@@ -443,7 +445,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -462,7 +464,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  children: const [
+                  children: [
                     Expanded(
                       child: Text('AppleCare+ for iPhone',
                           style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
@@ -472,7 +474,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   ],
                 ),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                   'Unlimited accidental damage protection, express replacement, and 24/7 priority Apple tech support.',
                   style: TextStyle(
                       fontSize: 11, color: AppColors.grey, height: 1.35),
@@ -518,7 +520,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
               .map((h) => Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.surface,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: AppColors.cardBorder),
                     ),
@@ -532,14 +534,14 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(h.title,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontWeight: FontWeight.w700, fontSize: 13)),
                         const SizedBox(height: 2),
                         Expanded(
                           child: Text(h.subtitle,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 10,
                                   color: AppColors.grey,
                                   height: 1.3)),
@@ -556,7 +558,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
   Widget _deliveryPickupCard() {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -613,21 +615,21 @@ class _DetailsScreenState extends State<DetailsScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F5F9),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
-          const Icon(Icons.inventory_2_outlined, size: 20, color: AppColors.grey),
+          Icon(Icons.inventory_2_outlined, size: 20, color: AppColors.grey),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               "What's in the Box: ${product.name}, USB-C Braided Cable (1m)",
               maxLines: 2,
-              style: const TextStyle(fontSize: 12, color: AppColors.textDark),
+              style: TextStyle(fontSize: 12, color: AppColors.textDark),
             ),
           ),
-          const Icon(Icons.keyboard_arrow_down, color: AppColors.grey),
+          Icon(Icons.keyboard_arrow_down, color: AppColors.grey),
         ],
       ),
     );
@@ -635,7 +637,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
   Widget _bottomBar() {
     return Container(
-      color: Colors.white,
+      color: AppColors.surface,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Row(
         children: [
@@ -645,14 +647,14 @@ class _DetailsScreenState extends State<DetailsScreen> {
             child: OutlinedButton.icon(
               onPressed: () => _add(_quantity, buyNow: false),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.textDark, width: 1.2),
+                side: BorderSide(color: AppColors.textDark, width: 1.2),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14)),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              icon: const Icon(Icons.shopping_bag_outlined,
+              icon: Icon(Icons.shopping_bag_outlined,
                   size: 18, color: AppColors.textDark),
-              label: const Text('Add to Bag',
+              label: Text('Add to Bag',
                   style: TextStyle(
                       color: AppColors.textDark, fontWeight: FontWeight.w700)),
             ),

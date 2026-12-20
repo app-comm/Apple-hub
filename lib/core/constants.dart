@@ -12,16 +12,26 @@ class AppInfo {
 }
 
 class AppColors {
-  static const Color bg = Color(0xFFF8F8FD);
+  static bool isDarkMode = false;
+
+  static Color get bg =>
+      isDarkMode ? const Color(0xFF101116) : const Color(0xFFF8F8FD);
+  static Color get surface =>
+      isDarkMode ? const Color(0xFF1A1C23) : Colors.white;
+  static Color get textDark =>
+      isDarkMode ? const Color(0xFFF3F4F7) : const Color(0xFF12141C);
+  static Color get grey =>
+      isDarkMode ? const Color(0xFFAAAEBB) : const Color(0xFF7E7E8E);
+  static Color get cardBorder =>
+      isDarkMode ? const Color(0xFF343740) : const Color(0xFFECECF2);
+  static Color get surfaceMuted =>
+      isDarkMode ? const Color(0xFF272A33) : softGrey;
   static const Color blue = Color(0xFF0066D6);
   static const Color blueBright = Color(0xFF0070E0);
   static const Color blueSoft = Color(0xFFE6F0FA);
   static const Color dark = Color(0xFF1C2A3A);
-  static const Color textDark = Color(0xFF12141C);
-  static const Color grey = Color(0xFF7E7E8E);
   static const Color green = Color(0xFF0F8242);
   static const Color greenSoft = Color(0xFFE2F9E9);
-  static const Color cardBorder = Color(0xFFECECF2);
   static const Color softGrey = Color(0xFFF1EFF5);
   static const Color orange = Color(0xFFF5A623);
   static const Color redSoft = Color(0xFFFFEBEB);

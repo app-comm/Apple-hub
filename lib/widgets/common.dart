@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/constants.dart';
 import '../state/cart.dart';
+import '../state/theme_controller.dart';
 
 /// Brand apple logo: green apple with a leaf.
 class AppleLogo extends StatelessWidget {
@@ -42,6 +43,23 @@ class HeaderIconButton extends StatelessWidget {
   }
 }
 
+class ThemeToggleButton extends StatelessWidget {
+  const ThemeToggleButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.watch<ThemeController>().isDark;
+    return IconButton(
+      tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
+      onPressed: context.read<ThemeController>().toggle,
+      icon: Icon(
+        isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+        color: AppColors.textDark,
+      ),
+    );
+  }
+}
+
 /// Blue initials avatar for the owner (Valentine Twesigye).
 class OwnerAvatar extends StatelessWidget {
   final double radius;
@@ -77,7 +95,7 @@ class CartIconWithBadge extends StatelessWidget {
       children: [
         IconButton(
           onPressed: onTap,
-          icon: const Icon(Icons.shopping_bag_outlined,
+          icon: Icon(Icons.shopping_bag_outlined,
               color: AppColors.textDark, size: 24),
         ),
         if (count > 0)
@@ -124,6 +142,7 @@ class AppleHubHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return SafeArea(
       bottom: false,
       child: SizedBox(
@@ -135,7 +154,7 @@ class AppleHubHeader extends StatelessWidget implements PreferredSizeWidget {
               if (showBack)
                 IconButton(
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back_ios_new,
+                  icon: Icon(Icons.arrow_back_ios_new,
                       size: 18, color: AppColors.textDark),
                 ),
               const AppleLogo(size: 20),
@@ -149,11 +168,11 @@ class AppleHubHeader extends StatelessWidget implements PreferredSizeWidget {
                     Text(title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textDark)),
-                    const Text(AppInfo.storeTag,
+                    Text(AppInfo.storeTag,
                         style: TextStyle(
                             fontSize: 8,
                             letterSpacing: 1.2,
@@ -162,6 +181,7 @@ class AppleHubHeader extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
               const SizedBox(width: 8),
+              const ThemeToggleButton(),
               if (showCart)
                 CartIconWithBadge(
                     onTap: () => Navigator.of(context).pushNamed('/bag')),
@@ -190,9 +210,10 @@ class QtyStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.softGrey,
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(30),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),

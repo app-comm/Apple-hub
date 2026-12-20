@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/constants.dart';
 import '../state/cart.dart';
+import '../state/theme_controller.dart';
 import '../widgets/common.dart';
 
 enum DeliveryMethod { expressCourier, acaciaMall }
@@ -52,6 +53,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    watchTheme(context);
     final cart = context.watch<Cart>();
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -85,7 +87,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 style: const TextStyle(fontWeight: FontWeight.w700)),
           ),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             'By tapping Place Order, you agree to AppleHub Terms of Sale and Apple Warranty terms.',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.grey, fontSize: 11, height: 1.4),
@@ -104,7 +106,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: const [
+        children: [
           CircleAvatar(
             radius: 11,
             backgroundColor: AppColors.green,
@@ -137,7 +139,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           CircleAvatar(
             radius: 15,
             backgroundColor:
-                done || active ? AppColors.blue : AppColors.softGrey,
+                done || active ? AppColors.blue : AppColors.surfaceMuted,
             child: done
                 ? const Icon(Icons.check, size: 16, color: Colors.white)
                 : Text('$n',
@@ -201,7 +203,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
             color: selected ? AppColors.blue : AppColors.cardBorder,
@@ -215,7 +217,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -323,7 +325,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             child: Row(
               children: [
                 const CircleAvatar(
-                  backgroundColor: AppColors.softGrey,
+                  backgroundColor: AppColors.surfaceMuted,
                   child: Icon(Icons.storefront_outlined,
                       color: AppColors.grey, size: 20),
                 ),
@@ -405,7 +407,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             ],
                           ),
                           const SizedBox(height: 3),
-                          const Text('Instant MoMo Push to phone',
+                          Text('Instant MoMo Push to phone',
                               style: TextStyle(
                                   color: AppColors.grey, fontSize: 11)),
                         ],
@@ -425,7 +427,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.softGrey,
+                      color: AppColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Column(
@@ -447,7 +449,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                         color: AppColors.green,
                                         shape: BoxShape.circle)),
                                 const SizedBox(width: 5),
-                                const Text('SIM Active',
+                                Text('SIM Active',
                                     style: TextStyle(
                                         fontSize: 11, color: AppColors.grey)),
                               ],
@@ -462,7 +464,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 14, vertical: 12),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: AppColors.surface,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(color: AppColors.cardBorder),
                                 ),
@@ -487,7 +489,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ],
                         ),
                         const SizedBox(height: 8),
-                        const Text(
+                        Text(
                           'A USSD PIN confirmation push prompt will be dispatched instantly upon tapping Place Order.',
                           style: TextStyle(fontSize: 10, height: 1.3, color: AppColors.textDark),
                         ),
@@ -511,7 +513,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           PaymentOption.applePay,
           Icons.phone_android,
           AppColors.textDark,
-          AppColors.softGrey,
+          AppColors.surfaceMuted,
           'Apple Pay',
           'Instant Touch ID / Face ID',
         ),
@@ -534,7 +536,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
         decoration: BoxDecoration(
-          color: active ? AppColors.blue : AppColors.softGrey,
+          color: active ? AppColors.blue : AppColors.surfaceMuted,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(name,
@@ -577,7 +579,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   const SizedBox(height: 3),
                   Text(subtitle,
                       style:
-                          const TextStyle(color: AppColors.grey, fontSize: 11)),
+                          TextStyle(color: AppColors.grey, fontSize: 11)),
                 ],
               ),
             ),
@@ -596,7 +598,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -614,7 +616,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     const Text('Order Summary',
                         style: TextStyle(fontWeight: FontWeight.w800)),
                     Text('${cart.itemCount} Items in Bag',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppColors.grey, fontSize: 11)),
                   ],
                 ),
@@ -643,7 +645,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             style: const TextStyle(
                                 fontWeight: FontWeight.w700, fontSize: 13)),
                         Text('${item.finish} • ${item.storage}',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: AppColors.grey, fontSize: 11)),
                         Text('Qty: ${item.quantity} • Apple 1-Yr Official Warranty',
                             style: const TextStyle(
@@ -656,12 +658,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ],
               ),
             ),
-          const Divider(color: AppColors.cardBorder),
+          Divider(color: AppColors.cardBorder),
           _sumRow('Hardware Subtotal', formatUGX(cart.subtotal)),
           _sumRow('Standard Courier Delivery (Kampala)', 'FREE',
               color: AppColors.green),
           _sumRow('VAT & Customs Cleared (Uganda)', 'Included'),
-          const Divider(color: AppColors.cardBorder),
+          Divider(color: AppColors.cardBorder),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -685,7 +687,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: AppColors.grey, fontSize: 12)),
+          Text(label, style: TextStyle(color: AppColors.grey, fontSize: 12)),
           Text(value,
               style: TextStyle(
                   color: color ?? AppColors.textDark,
@@ -700,7 +702,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -714,7 +716,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text('Authentic Apple Direct Guarantee',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                 SizedBox(height: 3),
