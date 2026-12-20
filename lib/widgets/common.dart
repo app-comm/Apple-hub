@@ -66,21 +66,34 @@ class ThemeToggleButton extends StatelessWidget {
 }
 
 /// Blue initials avatar for the owner (Valentine Twesigye).
+/// Tapping opens the Profile page.
 class OwnerAvatar extends StatelessWidget {
   final double radius;
-  const OwnerAvatar({super.key, this.radius = 18});
+  final VoidCallback? onTap;
+
+  const OwnerAvatar({super.key, this.radius = 18, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: AppColors.blue,
-      child: Text(
-        AppInfo.ownerInitials,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w700,
-          fontSize: radius * 0.9,
+    return GestureDetector(
+      onTap: onTap ??
+          () {
+            // Go to the Profile tab inside the bottom-nav shell
+            Navigator.of(context).pushNamedAndRemoveUntil(
+              '/profile',
+              (route) => route.isFirst || route.settings.name == '/',
+            );
+          },
+      child: CircleAvatar(
+        radius: radius,
+        backgroundColor: AppColors.blue,
+        child: Text(
+          AppInfo.ownerInitials,
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+            fontSize: radius * 0.9,
+          ),
         ),
       ),
     );
@@ -130,128 +143,5 @@ class AppleHubHeader extends StatelessWidget implements PreferredSizeWidget {
   const AppleHubHeader({
     super.key,
     required this.title,
-    this.showBack = false,
-    this.showBackChevron = false,
-    this.showCart = true,
-  });
-
-  /// 64px bar plus the status-bar height, so the SafeArea inside doesn't squeeze it.
-  @override
-  Size get preferredSize {
-    final views = WidgetsBinding.instance.platformDispatcher.views;
-    final top = views.isEmpty
-        ? 0.0
-        : views.first.padding.top / views.first.devicePixelRatio;
-    return Size.fromHeight(64 + top);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    watchTheme(context);
-    return SafeArea(
-      bottom: false,
-      child: SizedBox(
-        height: 64,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
-          child: Row(
-            children: [
-              if (showBack)
-                IconButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  icon: Icon(Icons.arrow_back_ios_new,
-                      size: 18, color: AppColors.textDark),
-                ),
-              const AppleLogo(size: 20),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textDark)),
-                    Text(AppInfo.storeTag,
-                        style: TextStyle(
-                            fontSize: 8,
-                            letterSpacing: 1.2,
-                            color: AppColors.grey)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              const ThemeToggleButton(),
-              if (showCart)
-                CartIconWithBadge(
-                    onTap: () => Navigator.of(context).pushNamed('/bag')),
-              const SizedBox(width: 4),
-              const OwnerAvatar(radius: 18),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Rounded quantity stepper (blue + button, grey - button).
-class QtyStepper extends StatelessWidget {
-  final int value;
-  final ValueChanged<int> onChanged;
-  final Color minusColor;
-
-  const QtyStepper({
-    super.key,
-    required this.value,
-    required this.onChanged,
-    this.minusColor = const Color(0xFFE5E5EC),
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    watchTheme(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(30),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _circle(Icons.remove, minusColor, () => onChanged(value - 1)),
-          SizedBox(
-            width: 34,
-            child: Text('$value',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700, fontSize: 16)),
-          ),
-          _circle(Icons.add, AppColors.blue, () => onChanged(value + 1)),
-        ],
-      ),
-    );
-  }
-
-  Widget _circle(IconData icon, Color color, VoidCallback onTap) {
-    return Material(
-      color: color,
-      shape: const CircleBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: SizedBox(
-            width: 30, height: 30, child: Icon(icon, color: _iconColor(color), size: 18)),
-      ),
-    );
-  }
-
-  Color _iconColor(Color bg) =>
-      bg == AppColors.blue ? Colors.white : AppColors.textDark;
-}
+    this.showBack =
+... 
