@@ -18,6 +18,7 @@ void main() {
     await tester.tap(find.byTooltip('Switch to light mode'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Continue as guest'));
     await tester.tap(find.text('Continue as guest'));
     await tester.pumpAndSettle();
 
@@ -53,6 +54,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(const AppleHubApp());
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Continue as guest'));
     await tester.tap(find.text('Continue as guest'));
     await tester.pumpAndSettle();
     expect(find.text('AppleHub'), findsWidgets);
