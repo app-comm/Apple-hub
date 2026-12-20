@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   provider: ^6.1.2
   cupertino_icons: ^1.0.8
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_test:
@@ -20,11 +21,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/products/iphone16pro.png
-    - assets/images/products/iphone16promax.png
-    - assets/images/products/iphone15promax.png
-    - assets/images/products/macbookair.png
-    - assets/images/products/ipadpro.png
-    - assets/images/products/watchultra.png
-    - assets/images/products/airpods4.png
-    - assets/images/products/airpodspro.png
+    # Declare the whole folder so web & mobile load every product image
+    - assets/images/products/
