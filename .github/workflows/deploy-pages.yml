@@ -24,8 +24,18 @@ jobs:
       - run: flutter test
       - run: flutter build web --release --base-href /Apple-hub/
       - name: Publish to legacy GitHub Pages branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
-          publish_branch: gh-pages
+        run: |
+          set -euo pipefail
+          touch build/web/.nojekyll
+          git fetch origin gh-pages
+          parent="$(git rev-parse FETCH_HEAD)"
+          index="$RUNNER_TEMP/pages.index"
+          GIT_INDEX_FILE="$index" git read-tree --empty
+          GIT_INDEX_FILE="$index" \
+            GIT_WORK_TREE="$PWD/build/web" \
+            git add --all
+          tree="$(GIT_INDEX_FILE="$index" git write-tree)"
+          commit="$(git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit-tree "$tree" -p "$parent" -m "Publish web build $GITHUB_SHA")"
+          git push origin "$commit:refs/heads/gh-pages"
